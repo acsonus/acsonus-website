@@ -1,0 +1,82 @@
+.trade-advisor-container {
+  min-height: 100vh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.cards-horizontal-container {
+  display: flex;
+  align-items: stretch;
+}
+
+.trade-card {
+  backdrop-filter: blur(12px) saturate(180%);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+  transition: all 0.3s ease !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.trade-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.chart-container {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 8px;
+  padding: 1rem;
+  resize: vertical;
+  overflow: auto;
+  user-select: none;
+}
+
+.chart-container::-webkit-resizer {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.chart-controls-floating {
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s ease;
+}
+
+.chart-controls-floating:hover {
+  opacity: 1;
+}
+
+.indicator-item {
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.02);
+  transition: background 0.3s ease;
+}
+
+.indicator-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .cards-horizontal-container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .trade-advisor-container {
+    padding: 1rem;
+  }
+
+  .chart-container {
+    min-height: 250px !important;
+    resize: none;
+  }
+}

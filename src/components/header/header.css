@@ -1,0 +1,46 @@
+.header {
+    background: linear-gradient(90deg, #1a2233 0%, #232f3e 100%);
+    padding: 16px 32px;
+    border-bottom: 2px solid #3a4556;
+    color: #b0c4de;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #b0c4de;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.header .menu {
+    display: flex;
+    gap: 24px;
+}
+
+.header .menu a, .header .menu button {
+    color: #e0e6ed;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    cursor: pointer;
+}
+
+.header .menu a:hover, .header .menu button:hover {
+    background: #344966;
+    color: #fff;
+}
+
+.header .avatar {
+    border: 2px solid #3a4556;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}

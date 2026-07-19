@@ -1,0 +1,6 @@
+#verifyBtn:disabled {
+    background-color: #cccccc;
+    color: #888888;
+    cursor: not-allowed;
+    border: 1px solid #bbbbbb;
+}

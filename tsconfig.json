@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "lib": ["ESNext", "dom"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+
+    // Type Checking Configuration
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    // "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitThis": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+
+    // Strict Rules - v4.8
+    "alwaysStrict": true,
+    "strictBindCallApply": true,
+    "strictFunctionTypes": true,
+    "strictNullChecks": true,
+    "strictPropertyInitialization": true,
+    "useUnknownInCatchVariables": true,
+
+    // Modules Configuration
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // Language and Environment Configuration
+    "target": "ES2022",
+    "jsx": "react-jsx",
+
+    // JavaScript Support Configuration
+    "allowJs": true,
+    "checkJs": true,
+
+    // Interop Constraints Configuration
+    "esModuleInterop": true,
+    "isolatedModules": true,
+
+    // Paths
+    "declaration": true,
+    "declarationDir": "./dist",
+    // not needed baseUrl anymore
+    //"baseUrl": "./",
+    "outDir": "./dist",
+
+    "paths": {
+      "@/pages/*": ["./src/pages/*"],
+    }
+  },
+  "include": ["src/**/**/*", "webpack.config.js"],
+  "exclude": ["src/**/*.test*", "node_modules"]
+}

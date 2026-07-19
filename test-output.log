@@ -1,0 +1,194 @@
+
+Running 75 tests using 1 worker
+
+[1A[2K[1/75] [chromium] › e2e/auth/login.spec.ts:6:7 › Authentication - Login › should display login page
+[1A[2K  1) [chromium] › e2e/auth/login.spec.ts:6:7 › Authentication - Login › should display login page ──
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: locator('input[type="email"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('input[type="email"]')[22m
+
+
+       8 |     await expect(page).toHaveURL('/login');
+       9 |     
+    > 10 |     await expect(page.locator('input[type="email"]')).toBeVisible();
+         |                                                       ^
+      11 |     await expect(page.locator('input[type="password"]')).toBeVisible();
+      12 |     await expect(page.locator('button[type="submit"]')).toBeVisible();
+      13 |   });
+        at /Users/acsonus/Projects/acsonus/src/frontend/e2e/auth/login.spec.ts:10:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication---Login-should-display-login-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication---Login-should-display-login-page-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[2/75] [chromium] › e2e/auth/login.spec.ts:15:7 › Authentication - Login › should validate empty email and password
+[1A[2K  2) [chromium] › e2e/auth/login.spec.ts:15:7 › Authentication - Login › should validate empty email and password 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: page.click: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('button[type="submit"]')[22m
+
+
+      16 |     await page.goto('/login');
+      17 |     
+    > 18 |     await page.click('button[type="submit"]');
+         |                ^
+      19 |     await page.waitForTimeout(1000);
+      20 |     
+      21 |     // Should remain on login page
+        at /Users/acsonus/Projects/acsonus/src/frontend/e2e/auth/login.spec.ts:18:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--85952-te-empty-email-and-password-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--85952-te-empty-email-and-password-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[3/75] [chromium] › e2e/auth/login.spec.ts:25:7 › Authentication - Login › should show error for invalid credentials
+[1A[2K  3) [chromium] › e2e/auth/login.spec.ts:25:7 › Authentication - Login › should show error for invalid credentials 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.clear: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('input[type="email"]')[22m
+
+
+       at helpers/testHelper.ts:36
+
+      34 |    */
+      35 |   static async fillInput(page: Page, selector: string, value: string) {
+    > 36 |     await page.locator(selector).clear();
+         |                                  ^
+      37 |     await page.locator(selector).fill(value);
+      38 |   }
+      39 |
+        at TestHelper.fillInput (/Users/acsonus/Projects/acsonus/src/frontend/e2e/helpers/testHelper.ts:36:34)
+        at /Users/acsonus/Projects/acsonus/src/frontend/e2e/auth/login.spec.ts:28:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--1024f-ror-for-invalid-credentials-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--1024f-ror-for-invalid-credentials-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[4/75] [chromium] › e2e/auth/login.spec.ts:39:7 › Authentication - Login › should have link to register page
+[1A[2K  4) [chromium] › e2e/auth/login.spec.ts:39:7 › Authentication - Login › should have link to register page 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: locator('a[href="/register"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('a[href="/register"]')[22m
+
+
+      41 |     
+      42 |     const registerLink = page.locator('a[href="/register"]');
+    > 43 |     await expect(registerLink).toBeVisible();
+         |                                ^
+      44 |     
+      45 |     await registerLink.click();
+      46 |     await expect(page).toHaveURL('/register');
+        at /Users/acsonus/Projects/acsonus/src/frontend/e2e/auth/login.spec.ts:43:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--f326f--have-link-to-register-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--f326f--have-link-to-register-page-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[5/75] [chromium] › e2e/auth/login.spec.ts:49:7 › Authentication - Login › should have link to forgot password
+[1A[2K[6/75] [chromium] › e2e/auth/login.spec.ts:58:7 › Authentication - Login › should validate email format
+[1A[2K  5) [chromium] › e2e/auth/login.spec.ts:58:7 › Authentication - Login › should validate email format 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.clear: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('input[type="email"]')[22m
+
+
+       at helpers/testHelper.ts:36
+
+      34 |    */
+      35 |   static async fillInput(page: Page, selector: string, value: string) {
+    > 36 |     await page.locator(selector).clear();
+         |                                  ^
+      37 |     await page.locator(selector).fill(value);
+      38 |   }
+      39 |
+        at TestHelper.fillInput (/Users/acsonus/Projects/acsonus/src/frontend/e2e/helpers/testHelper.ts:36:34)
+        at /Users/acsonus/Projects/acsonus/src/frontend/e2e/auth/login.spec.ts:61:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--13154-hould-validate-email-format-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--13154-hould-validate-email-format-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[7/75] [chromium] › e2e/auth/login.spec.ts:74:7 › Authentication - Password Reset › should display password reset page
+[1A[2K  6) [chromium] › e2e/auth/login.spec.ts:74:7 › Authentication - Password Reset › should display password reset page 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: locator('input[type="email"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('input[type="email"]')[22m
+
+
+      76 |     await expect(page).toHaveURL('/reset-password');
+      77 |     
+    > 78 |     await expect(page.locator('input[type="email"]')).toBeVisible();
+         |                                                       ^
+      79 |     await expect(page.locator('button:has-text("Send")')).toBeVisible();
+      80 |   });
+      81 |
+        at /Users/acsonus/Projects/acsonus/src/frontend/e2e/auth/login.spec.ts:78:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--411ed-display-password-reset-page-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/auth-login-Authentication--411ed-display-password-reset-page-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[8/75] [chromium] › e2e/auth/login.spec.ts:82:7 › Authentication - Password Reset › should validate email before sending reset link
